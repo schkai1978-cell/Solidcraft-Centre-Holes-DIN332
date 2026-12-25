@@ -1,0 +1,35 @@
+{
+  "id": "din332-centre-hole",
+  "name": "DIN 332 Centre Holes",
+  "version": "0.2.0",
+  "updates": {"github": "schkai1978-cell/Solidcraft-Centre-Holes-DIN332"},
+  "description": "60° centre holes to DIN 332-1, forms A, B and C (d1 = 1 to 10 mm), and threaded centre holes to DIN 332-2, form D (M3 to M24). Select the round end face of a shaft.",
+  "capabilities": ["commands@0.2"],
+  "runtime": {
+    "module": "din332-centre-hole.wasm",
+    "commands": ["model.faces", "inspect.classify_points", "sketch.create", "sketch.line", "sketch.finish", "solid.revolve", "solid.thread"],
+    "entries": [{
+      "name": "centre-hole",
+      "effect": "edit",
+      "input_schema": {
+        "type": "object",
+        "x-solidcraft-icon": "icons/din332.svg",
+        "x-solidcraft-field-order": "declared",
+        "x-solidcraft-submit-label": "Create centre hole",
+        "required": ["end_face", "form"],
+        "properties": {
+          "end_face": {"type": "array", "title": "End face", "description": "The planar, round end face of the shaft. The centre hole is placed on the shaft axis.", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+          "form": {"type": "string", "title": "Form", "default": "A", "oneOf": [{"const": "A", "title": "A (without protective chamfer)", "x-solidcraft-image": "images/form-a.png"}, {"const": "B", "title": "B (with 120° protective chamfer)", "x-solidcraft-image": "images/form-b.png"}, {"const": "C", "title": "C (with recessed protective countersink)", "x-solidcraft-image": "images/form-c.png"}, {"const": "D", "title": "D (with thread)", "x-solidcraft-image": "images/form-d.png"}]},
+          "size": {"type": "string", "title": "Size d1 x d2", "x-solidcraft-visible-when": {"field": "form", "in": ["A", "B", "C"]}, "default": "2.5", "description": "Pilot diameter x outer diameter of the 60° cone, in mm", "oneOf": [
+            {"const": "1", "title": "1 x 2.12"}, {"const": "1.25", "title": "1.25 x 2.65"}, {"const": "1.6", "title": "1.6 x 3.35"},
+            {"const": "2", "title": "2 x 4.25"}, {"const": "2.5", "title": "2.5 x 5.3"}, {"const": "3.15", "title": "3.15 x 6.7"},
+            {"const": "4", "title": "4 x 8.5"}, {"const": "5", "title": "5 x 10.6"}, {"const": "6.3", "title": "6.3 x 13.2"},
+            {"const": "8", "title": "8 x 17"}, {"const": "10", "title": "10 x 21.2"}]},
+          "thread": {"type": "string", "title": "Thread d1", "default": "M8", "description": "Coarse thread, added as a cosmetic thread", "x-solidcraft-visible-when": {"field": "form", "eq": "D"}, "enum": ["M3", "M4", "M5", "M6", "M8", "M10", "M12", "M16", "M20", "M24"]}
+        }
+      },
+      "slots": [{"kind": "ribbon", "name": "Model", "label": "DIN 332"}]
+    }],
+    "limits": {"fuel": 1000000000, "memory_mib": 32, "deadline_ms": 5000}
+  }
+}

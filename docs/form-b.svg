@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<title>Centre hole DIN 332, form B</title>
+<defs><pattern id="h" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#9aa5b1" stroke-width="2"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1.8L10 5L0 8.2Z" fill="#b45f00"/></marker></defs>
+<rect width="512" height="512" fill="#fff"/>
+<rect x="165" y="36" width="327" height="372" fill="#e9edf1"/><rect x="165" y="36" width="327" height="372" fill="url(#h)"/>
+<g stroke="#1f2933" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M492 36H165V408H492"/><polygon points="165,72 192.71,120 286.24,174 343.69,174 371.4,222 343.69,270 286.24,270 192.71,324 165,372" fill="#fff"/>
+<line x1="192.71" y1="120" x2="192.71" y2="324" stroke-width="2"/>
+<line x1="286.24" y1="174" x2="286.24" y2="270" stroke-width="2"/>
+<line x1="343.69" y1="174" x2="343.69" y2="270" stroke-width="2"/>
+</g>
+<g stroke="#1f2933" stroke-width="1.6" stroke-dasharray="16 5 3 5"><line x1="20" y1="222" x2="502" y2="222" /></g>
+<g stroke="#b45f00" stroke-width="2.2" fill="none">
+<line x1="161" y1="72" x2="40" y2="72" stroke-width="1.4"/>
+<line x1="161" y1="372" x2="40" y2="372" stroke-width="1.4"/>
+<line x1="48" y1="72" x2="48" y2="372" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="188.71" y1="120" x2="102" y2="120" stroke-width="1.4"/>
+<line x1="188.71" y1="324" x2="102" y2="324" stroke-width="1.4"/>
+<line x1="110" y1="120" x2="110" y2="324" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="347.69" y1="174" x2="417.4" y2="174" stroke-width="1.4"/>
+<line x1="347.69" y1="270" x2="417.4" y2="270" stroke-width="1.4"/>
+<line x1="409.4" y1="174" x2="409.4" y2="270" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="165" y1="412" x2="165" y2="462" stroke-width="1.4"/>
+<line x1="371.4" y1="228" x2="371.4" y2="462" stroke-width="1.4"/>
+<line x1="165" y1="452" x2="371.4" y2="452" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M267.19 163A118 118 0 0 0 267.19 281" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="357.54" y1="246" x2="398" y2="330" marker-start="url(#a)"/>
+<line x1="178.86" y1="96" x2="262" y2="78" marker-start="url(#a)"/>
+</g><g font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#b45f00"><text x="48" y="268" text-anchor="middle" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">d3</text><text x="110" y="268" text-anchor="middle" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">d2</text><text x="421.4" y="212" text-anchor="start" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">d1</text><text x="268.2" y="490" text-anchor="middle" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">t</text><text x="251.38" y="232" text-anchor="middle" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">60°</text><text x="420" y="356" text-anchor="middle" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">120°</text><text x="296" y="80" text-anchor="middle" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">120°</text></g>
+</svg>

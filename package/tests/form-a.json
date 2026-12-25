@@ -1,0 +1,28 @@
+{
+  "entry": "centre-hole",
+  "design": "shaft.sc",
+  "params": {
+    "end_face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 1
+      }
+    ],
+    "form": "A",
+    "size": "4"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "name": "Centre hole DIN 332-A 4x8.5"
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 75239.15167614621
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "entry": "centre-hole",
+  "design": "big.sc",
+  "params": {
+    "end_face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 1
+      }
+    ],
+    "form": "D",
+    "thread": "M8"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "name": "Centre hole DIN 332-D M8",
+        "thread": {
+          "designation": "M8x1.25",
+          "end": 19
+        }
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 281594.73445763916
+      }
+    }
+  }
+}

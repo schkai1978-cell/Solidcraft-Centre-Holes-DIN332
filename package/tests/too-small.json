@@ -1,0 +1,19 @@
+{
+  "entry": "centre-hole",
+  "design": "thin.sc",
+  "params": {
+    "end_face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 1
+      }
+    ],
+    "form": "A",
+    "size": "4"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "the end face is too small"
+  }
+}
