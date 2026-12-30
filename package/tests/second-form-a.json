@@ -1,0 +1,23 @@
+{
+  "entry": "centre-hole",
+  "design": "one-form-a.sc",
+  "params": {
+    "form": "A",
+    "size": "4",
+    "end_face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 2
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 75080.07966613735
+      }
+    }
+  }
+}
