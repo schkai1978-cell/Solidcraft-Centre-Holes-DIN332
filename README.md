@@ -27,7 +27,7 @@ The button **DIN 332** appears in the ribbon under **Model**.
 ## Usage
 
 1. Click **DIN 332**.
-2. **End face**: select the planar, round end face of the shaft. The hole is placed on the shaft axis.
+2. **End face**: select the planar end face of the shaft or hexagon. The hole is placed on its axis.
 3. Choose the **Form** (each one is shown with a dimensioned sketch) and the **Size**, or for form D the **Thread**, then click **Create centre hole**.
 
 The result is a **Revolve (cut)** with a sketch, for example *Centre hole DIN 332-A 4x8.5*. Form D also
@@ -80,7 +80,7 @@ replace the standard. Check critical parts against the original.
 
 - Forms A, B and C with d1 from 1 to 10 mm, form D with coarse threads M3 to M24. No forms R, DR or DS.
 - The thread of form D is cosmetic, not modelled.
-- The end face must be centred on the shaft axis. A keyway or flat that runs out through the end
+- The end face must be centred on the axis of a cylinder, a cone (chamfer) or a regular polygon such as a hexagon. A keyway or flat that runs out through the end
   face moves its centre, and the plugin then stops with a message.
 - The end face must be larger than the centre hole, without an existing hole in the centre.
 - The size is not suggested from the shaft diameter.

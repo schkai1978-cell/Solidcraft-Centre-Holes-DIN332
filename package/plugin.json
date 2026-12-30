@@ -1,9 +1,9 @@
 {
   "id": "din332-centre-hole",
   "name": "DIN 332 Centre Holes",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "updates": {"github": "schkai1978-cell/Solidcraft-Centre-Holes-DIN332"},
-  "description": "60° centre holes to DIN 332-1, forms A, B and C (d1 = 1 to 10 mm), and threaded centre holes to DIN 332-2, form D (M3 to M24). Select the round end face of a shaft.",
+  "description": "60° centre holes to DIN 332-1, forms A, B and C (d1 = 1 to 10 mm), and threaded centre holes to DIN 332-2, form D (M3 to M24). Select the end face of a shaft or hexagon.",
   "capabilities": ["commands@0.2"],
   "runtime": {
     "module": "din332-centre-hole.wasm",
@@ -18,7 +18,7 @@
         "x-solidcraft-submit-label": "Create centre hole",
         "required": ["end_face", "form"],
         "properties": {
-          "end_face": {"type": "array", "title": "End face", "description": "The planar, round end face of the shaft. The centre hole is placed on the shaft axis.", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+          "end_face": {"type": "array", "title": "End face", "description": "The planar end face of a shaft or hexagon. The centre hole is placed on its axis.", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
           "form": {"type": "string", "title": "Form", "default": "A", "oneOf": [{"const": "A", "title": "A (without protective chamfer)", "x-solidcraft-image": "images/form-a.png"}, {"const": "B", "title": "B (with 120° protective chamfer)", "x-solidcraft-image": "images/form-b.png"}, {"const": "C", "title": "C (with recessed protective countersink)", "x-solidcraft-image": "images/form-c.png"}, {"const": "D", "title": "D (with thread)", "x-solidcraft-image": "images/form-d.png"}]},
           "size": {"type": "string", "title": "Size d1 x d2", "x-solidcraft-visible-when": {"field": "form", "in": ["A", "B", "C"]}, "default": "2.5", "description": "Pilot diameter x outer diameter of the 60° cone, in mm", "oneOf": [
             {"const": "1", "title": "1 x 2.12"}, {"const": "1.25", "title": "1.25 x 2.65"}, {"const": "1.6", "title": "1.6 x 3.35"},

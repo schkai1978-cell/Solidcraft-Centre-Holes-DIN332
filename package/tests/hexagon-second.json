@@ -1,0 +1,23 @@
+{
+  "entry": "centre-hole",
+  "design": "hexagon-one-form-a.sc",
+  "params": {
+    "form": "A",
+    "size": "1.6",
+    "end_face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 7
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 1118.4723768318208
+      }
+    }
+  }
+}

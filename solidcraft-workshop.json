@@ -3,7 +3,7 @@
   "id": "din332-centre-hole",
   "name": "DIN 332 Centre Holes",
   "kind": "plugin",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "licence": "MIT",
   "min_app_version": "0.68.0",
   "summary": "60° centre holes to DIN 332 for shaft ends: forms A, B and C (d1 = 1 to 10 mm) and form D with thread (M3 to M24).",

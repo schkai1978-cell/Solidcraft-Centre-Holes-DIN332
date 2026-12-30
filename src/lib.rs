@@ -180,7 +180,7 @@ fn centre_hole(p: &Value) -> Result<Value, PluginError> {
     let outer = 2.0 * shape.contour[0][1];
     let depth = shape.contour[shape.contour.len() - 1][0];
 
-    // End face: a plane whose centre lies on the axis of the shaft
+    // End face: a plane whose centre lies on the axis of the shaft or hexagon
     let (body, index) = pick(p, "end_face")?;
     let faces = run("model.faces", json!({ "body": body }))?;
     let list = faces["faces"].as_array().ok_or_else(|| invalid("end_face", "the geometry could not be read"))?;
@@ -193,10 +193,10 @@ fn centre_hole(p: &Value) -> Result<Value, PluginError> {
     }
     let u = scale(unit(v3(&end["plane_normal"], "end_face")?), -1.0); // into the material
     let c = v3(&end["centroid"], "end_face")?;
-    if !list.iter().any(|f| coaxial(f, c, u)) {
+    if !list.iter().any(|f| coaxial(f, c, u)) && !regular(list, c, u) {
         return Err(invalid(
             "end_face",
-            "the centre is not clear: select the round end face of a shaft, centred on its axis",
+            "the centre is not clear: select the end face of a shaft or hexagon, centred on its axis",
         ));
     }
 
@@ -266,18 +266,47 @@ fn centre_hole(p: &Value) -> Result<Value, PluginError> {
     }))
 }
 
-/// Whether `f` is a cylinder whose axis runs through `c` in the direction `u`.
+/// Whether `f` is a cylinder or cone (a chamfer) whose axis runs through `c` in the direction `u`.
 fn coaxial(f: &Value, c: V3, u: V3) -> bool {
-    if f["surface_type"] != "cylinder" {
-        return false;
-    }
-    let (Ok(o), Ok(a)) = (v3(&f["cylinder"]["origin"], ""), v3(&f["cylinder"]["axis"], "")) else {
+    let (origin, axis) = match f["surface_type"].as_str() {
+        Some("cylinder") => (&f["cylinder"]["origin"], &f["cylinder"]["axis"]),
+        Some("cone") => (&f["cone"]["apex"], &f["cone"]["axis"]),
+        _ => return false,
+    };
+    let (Ok(o), Ok(a)) = (v3(origin, ""), v3(axis, "")) else {
         return false;
     };
     let a = unit(a);
     let rel = sub(c, o);
     let off = sub(rel, scale(a, dot(rel, a)));
     dot(a, u).abs() > 0.999_999 && dot(off, off).sqrt() < 0.01
+}
+
+/// Whether flats parallel to `u` surround `c` evenly, as on a hexagon or square without a chamfer:
+/// at least three at the same distance, at equal angles.
+fn regular(faces: &[Value], c: V3, u: V3) -> bool {
+    let mut flats: Vec<(V3, f64)> = vec![];
+    for f in faces.iter().filter(|f| f["surface_type"] == "plane") {
+        let (Ok(n), Ok(q)) = (v3(&f["plane_normal"], ""), v3(&f["point"], "")) else {
+            continue;
+        };
+        let n = unit(n);
+        let d = dot(sub(q, c), n);
+        let known = flats.iter().any(|(m, e)| dot(*m, n) > 0.999_999 && (e - d).abs() < 0.01);
+        if dot(n, u).abs() < 1e-3 && d > 0.01 && !known {
+            flats.push((n, d));
+        }
+    }
+    flats.iter().any(|(first, d)| {
+        let ring: Vec<V3> = flats.iter().filter(|(_, e)| (e - d).abs() < 0.01).map(|(n, _)| *n).collect();
+        let side = cross(u, *first);
+        ring.len() >= 3
+            && (0..ring.len()).all(|i| {
+                let (s, k) = (std::f64::consts::TAU * i as f64 / ring.len() as f64).sin_cos();
+                let wanted = add(scale(*first, k), scale(side, s));
+                ring.iter().any(|n| dot(*n, wanted) > 0.999_99)
+            })
+    })
 }
 
 fn perpendicular(a: V3) -> V3 {

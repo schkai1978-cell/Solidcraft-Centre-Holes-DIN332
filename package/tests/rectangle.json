@@ -1,0 +1,19 @@
+{
+  "entry": "centre-hole",
+  "design": "rectangle.sc",
+  "params": {
+    "form": "A",
+    "size": "2.5",
+    "end_face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 0
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "the centre is not clear"
+  }
+}

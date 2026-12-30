@@ -1,0 +1,23 @@
+{
+  "entry": "centre-hole",
+  "design": "hexagon-chamfered.sc",
+  "params": {
+    "form": "A",
+    "size": "2.5",
+    "end_face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 0
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 1128.2320228166336
+      }
+    }
+  }
+}
